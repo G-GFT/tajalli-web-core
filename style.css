@@ -1,5 +1,5 @@
 /* ============================================================
-   Tajalli Plus — Stylesheet v4 (Clean & Fixed)
+   Tajalli Plus — Stylesheet (Final Clean Version)
    ============================================================ */
 *, *::before, *::after {
     margin: 0; padding: 0; box-sizing: border-box;
@@ -84,7 +84,6 @@ body {
     filter: blur(40px); pointer-events: none; z-index: -2; animation: goldenFloat 12s ease-in-out infinite;
 }
 @keyframes goldenFloat { 0%, 100% { transform: translateX(-50%) translateY(0) scale(1); } 50% { transform: translateX(-50%) translateY(30px) scale(1.08); } }
-
 .bg-clock-globe-wrapper {
     position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
     width: 70vmin; height: 70vmin; z-index: -1; pointer-events: none; perspective: 1000px; opacity: 0.25;
@@ -129,7 +128,7 @@ body {
 .lang-dropdown a { display: block; padding: 10px 20px; color: #fff; text-decoration: none; transition: 0.2s; font-size: 0.95rem; }
 .lang-dropdown a:hover, .lang-dropdown a.active { background: rgba(212, 175, 55, 0.18); color: var(--gold-main); }
 
-/* ============ القائمة البطولية ============ */
+/* ============ القائمة والهيرو ============ */
 .simple-nav { display: flex; gap: 20px; }
 .simple-nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: 0.3s; }
 .simple-nav a:hover { color: var(--gold-main); text-shadow: 0 0 8px var(--gold-glow); }
@@ -153,8 +152,14 @@ body {
 .play-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .play-btn svg { width: 22px; height: 22px; }
 
-/* ============ المميزات ============ */
-.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; margin-top: 50px; }
+/* ============ المميزات (المربعات) ============ */
+.features-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 25px; 
+    margin-top: 50px; 
+    align-items: stretch;
+}
 .feature-card {
     background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border); border-radius: 16px; padding: 32px 24px;
@@ -164,6 +169,86 @@ body {
 .icon { font-size: 2.5rem; margin-bottom: 15px; }
 .feature-card h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--text-white); }
 .feature-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+/* --- بطاقة قيد التطوير --- */
+.dev-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 193, 7, 0.05);
+    border: 1px dashed rgba(255, 193, 7, 0.5);
+    min-height: 350px;
+    padding: 30px 20px;
+}
+.dev-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* --- بطاقة الإشعارات --- */
+.notification-card {
+    position: relative;
+    cursor: pointer;
+    border-color: rgba(212, 175, 55, 0.6);
+    background: rgba(212, 175, 55, 0.08);
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    transition: all 0.3s ease;
+}
+.notification-card:hover {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: var(--gold-main);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.notif-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--gold-main);
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 10px;
+}
+
+/* --- الشعارات المتحركة --- */
+.tagline-rotator {
+    margin: 20px auto;
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 800px;
+}
+.tagline-text {
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+.tagline-text.fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+.tagline-text.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
 
 /* ============ شريط سفينة نوح ============ */
 .noah-banner {
@@ -175,31 +260,25 @@ body {
 .noah-banner p { color: var(--gold-light); font-size: 0.95rem; font-weight: 600; margin: 0; line-height: 1.5; }
 @keyframes pulseBanner { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.8; transform: scale(0.98); box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); } }
 
-/* ============ الفوتر المحدث (النصوص منفصلة عن الصورة) ============ */
-.site-footer {
-    position: relative; background: transparent; border-top: none;
-    padding: 0; margin-top: 80px; text-align: center; color: #ddd;
-}
-.footer-content-wrapper {
-    position: relative; z-index: 10; padding: 0 20px;
-}
-.legal-info {
-    margin: 0 auto 20px; font-size: 0.85rem; line-height: 1.8; color: #ddd;
-    max-width: 800px; padding: 15px 20px; background: rgba(10, 14, 23, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-}
+/* ============ صفحة المحفظة (Wallet) ============ */
+.wallet-container { max-width: 800px; margin: 40px auto; padding: 20px; }
+.wallet-card { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 30px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+.wallet-balance { font-size: 3rem; color: var(--gold-main); font-weight: 900; margin: 20px 0; }
+.wallet-actions { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+.wallet-btn { background: linear-gradient(45deg, var(--gold-dark), var(--gold-main)); color: #000; padding: 12px 25px; border-radius: 8px; font-weight: bold; text-decoration: none; transition: 0.3s; }
+.wallet-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--gold-glow); }
+.wallet-history { margin-top: 40px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 20px; }
+.wallet-history h3 { color: var(--gold-main); margin-bottom: 15px; }
+.history-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.history-item:last-child { border-bottom: none; }
+
+/* ============ الفوتر ============ */
+.site-footer { position: relative; background: transparent; border-top: none; padding: 0; margin-top: 80px; text-align: center; color: #ddd; }
+.footer-content-wrapper { position: relative; z-index: 10; padding: 0 20px; }
+.legal-info { margin: 0 auto 20px; font-size: 0.85rem; line-height: 1.8; color: #ddd; max-width: 800px; padding: 15px 20px; background: rgba(10, 14, 23, 0.85); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .legal-info strong { color: var(--gold-main); font-size: 1rem; }
-.footer-image-container {
-    width: 100%; height: 350px; margin-top: 30px;
-    background-image: url('footer-bg.png'); background-size: cover;
-    background-position: center top; background-repeat: no-repeat;
-    position: relative; opacity: 0.85; /* الوضوح والإضاءة المطلوبة */
-}
-.footer-image-container::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100px;
-    background: linear-gradient(to bottom, #0a0e17 0%, transparent 100%); z-index: 1;
-}
+.footer-image-container { width: 100%; height: 350px; margin-top: 30px; background-image: url('footer-bg.png'); background-size: cover; background-position: center top; background-repeat: no-repeat; position: relative; opacity: 0.85; }
+.footer-image-container::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100px; background: linear-gradient(to bottom, #0a0e17 0%, transparent 100%); z-index: 1; }
 
 /* ============ التجاوب (الموبايل) ============ */
 @media (max-width: 768px) {
@@ -208,8 +287,7 @@ body {
     .simple-nav { margin-top: 15px; flex-wrap: wrap; justify-content: center; gap: 14px; }
     .hero-section { padding: 40px 16px; }
     .hero-title { font-size: 2rem; }
-    .btn-secondary { width: 100%; max-width: 300px; }
-    .btn-primary { width: 100%; max-width: 300px; }
+    .btn-secondary, .btn-primary { width: 100%; max-width: 300px; }
     .noah-banner { flex-direction: column; text-align: center; gap: 10px; }
     .bg-clock-globe-wrapper { width: 90vmin; height: 90vmin; }
     .legal-info { font-size: 0.75rem; padding: 10px; }
@@ -221,3 +299,11 @@ body {
     .social-links { gap: 16px; }
     .splash-kaaba { width: 260px; height: 260px; }
 }
+
+/* ============ تنسيق شبكة فيديوهات اليوتيوب ============ */
+.youtube-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 15px; width: 100%; }
+.yt-video-item { display: block; text-decoration: none; border-radius: 8px; overflow: hidden; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(212, 175, 55, 0.3); transition: all 0.3s ease; position: relative; }
+.yt-video-item:hover { transform: translateY(-3px); border-color: var(--gold-main); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2); }
+.yt-video-item img { width: 100%; height: 100px; object-fit: cover; display: block; }
+.yt-title { color: #fff; font-size: 0.75rem; padding: 6px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(10, 14, 23, 0.9); }
+@media (max-width: 400px) { .youtube-grid { grid-template-columns: 1fr; } }
